@@ -465,7 +465,7 @@
   .unlock-tbl.tgt-tbl th { text-align: center; }
   .unlock-tbl.tgt-tbl td { text-align: center; }
   .unlock-tbl.tgt-tbl td:first-child, .unlock-tbl.tgt-tbl th:first-child { text-align: left; }
-  .unlock-tbl.tgt-tbl table { min-width: 1060px; }
+  .unlock-tbl.tgt-tbl table { min-width: 1360px; }
   .pct.up { color: var(--success); }
   .pct.mid { color: color-mix(in oklab, var(--warning) 70%, black); }
   .pct.down { color: var(--danger); }
@@ -700,7 +700,7 @@
       <p class="lede" id="dailyLede">…</p>
       <div class="rep-apps" id="dailyCards"></div>
       <div class="rep-chart" style="height:340px"><div id="repDaily"></div></div>
-      <h3 style="margin:16px 0 0;font-size:14px;font-weight:700">How much of his target each agent achieved — <span style="color:var(--muted-foreground);font-weight:500">November live vs October final · 70% line marked</span></h3>
+      <h3 style="margin:16px 0 0;font-size:14px;font-weight:700">How much of his target each agent achieved — <span style="color:var(--muted-foreground);font-weight:500">December live vs November final · 70% line marked</span></h3>
       <div class="rep-chart" style="height:420px"><div id="repAchv"></div></div>
       <p class="rep-note" id="dailyNote"><b>Surfaces behind each line:</b> Sales agents — the commission progress card in the Presell PWA. Managers — an agent's commission sheet opened from Control Tower's commission auditor. Telesales — the Commissions screen in the Tele-Sales App. Fulfillment — the commission tab in the CashVan App (tracking starts Nov 1 — real ship date). Each line divides the day's opens by the people who opened that day, so new joiners and leavers never fake a trend; hover shows raw opens. The achievement bars come straight from the commission plan — each agent's target vs his delivered actual (November live through Nov 24; gray = his October final for comparison). Revenue totals by month live in section 7's merged table.</p>
     </div>
@@ -778,7 +778,7 @@
       <p class="lede" id="repMethod">…</p>
     </div>
 
-    <div class="rep-foot">This page is refreshed on request from live data — press <b>Sync now</b> in the Insights view, then reopen this tab. · build v22 · 25 Nov 2026</div>
+    <div class="rep-foot">This page is refreshed on request from live data — press <b>Sync now</b> in the Insights view, then reopen this tab. · build v23 · 21 Dec 2026 · targets live 21 Dec · views series end 22 Nov (Mixpanel refresh pending)</div>
   </section>
 </main>
 
@@ -957,13 +957,14 @@ let chart;
   // plan data (production commission engine) — top level: the dash scatter and the report both use it
   const TGT_SEP = [["1d51b365-8610-4264-b204-7006d822a5eb","kareem saeed abdallah",500000,466629,93.3],["45fd4ff7-9f31-434d-819f-aee81284ad40","Marawan Rashid Mohamed El-sayed",700000,625024,89.3],["5791abfd-38d4-4cc4-b7d4-0c9573310227","Hassan mokhtar hassan",1500000,1328153,88.5],["084566af-e8de-4d4c-98e0-617703e2c750","Ahmed Shaaban Mohamed Mohamed",400000,344817,86.2],["5ecb776d-7ef4-4891-8a1e-e5ddcb40fdec","Taha Mohamed Ahmed",250000,210242,84.1],["233e1f04-1796-4c73-aadc-f446e8217b83","Youssef Mohamed Elsayed Morsi",500000,407026,81.4],["790df0a7-cad1-49c7-a7bf-bb1cfdc78a68","Abdul-maged Ibrahim Abdul-aziz",500000,404913,81],["2df4fd0a-2ef0-4b94-897e-1ad421d3e4a8","Mahmoud Hamdi Mohamed Haridi",900000,721719,80.2],["6643898d-c2ca-4224-be0d-6aa868f7d0da","Tariq Hussein Mohamed Kamal",900000,718142,79.8],["60041172-77df-4397-8f1d-e34fcd32cade","Mina Girgis Fahim Hanna",2000000,1525401,76.3],["2bf7400b-7013-4d2d-9de7-9c1bd66a3f78","Amr abdul-aziz",1500000,1141041,76.1],["4e2bd32b-a1d8-4bc4-9c6e-6236d63af11b","Mohamed Eid Ismail",900000,657656,73.1],["9ab06bca-73c0-4b9d-a77b-d4077b401e87","Abbas Lotfy Abbas",2000000,1446662,72.3],["77a9215a-853d-46fc-8c07-5258ec6e2883","Mahmoud Magdy Gaber Mohamed",600000,432079,72],["5bf5c436-a1b3-4967-a66c-38fffc2a5eb7","mahmoud ibrahim",1500000,1078285,71.9],["30c735da-2b4b-4236-a771-d6c2f3c4da2e","Eslam tarek elsayed",500000,359185,71.8],["cc1a0933-2b0d-43cd-a801-ff0982d338e8","Mohamed Sami Mohamed Abdul-Hamid",800000,571088,71.4],["0749b8a6-2241-4821-9d90-a1a57f0c7b65","Ahmed wagdy",1500000,1068010,71.2],["6da2d2d8-e5d1-4161-a46f-9c05aaa25268","SAFY ALDEEN TALAAT",500000,353325,70.7],["6f7d642f-235f-49b8-af01-c2a6c6decfec","Mostafa Abdul-rahman Muhammed El-hefnawi",1500000,1056018,70.4],["026bdbae-4396-4e07-a936-8d3140177d46","mohamed morsy el-sayed",900000,609409,67.7],["620f139b-ab4e-48ca-a7a0-26951b57fd15","MOSTAFA MOHAMED",500000,337926,67.6],["c7db46be-350a-4265-9664-0ac6439fc37c","Abdul-monem ahmed abdul-monem",500000,319794,64],["f6d2b086-e08a-4de5-8ccf-ec09f3397f92","Alaa Ali Abdul-hamid",800000,502026,62.8],["b632027f-fb37-404c-8968-3fab667237db","mohamed hamdi mohamed",1500000,855904,57.1],["11160fb3-1c36-4a34-841f-04f58554fe28","mohamed abdo abdul-samad",250000,137245,54.9],["1aad7676-c772-4b68-811f-4634feb48d6b","mohamed ahmed ibrahim",1500000,799510,53.3],["b3591b05-4877-434d-b227-9201369fb09f","Mohamed Mahmoud ali Ammar",700000,371418,53.1],["ee37ae0e-094f-4c40-9925-16d5fc430111","Awad saeed zayed",700000,362660,51.8],["e9e0ed1e-2e11-46b1-a8c1-f379c79048a7","Ahmed khames mohamed",700000,354251,50.6],["e5bb73bd-b8a2-4af6-8d1d-89e536501004","Wael Mogahed Mohamed El-Gazzar",250000,117259,46.9],["15de431e-e5f5-4032-a519-2cde3b689e28","Magdy mohamed khodier",500000,187300,37.5],["4c44432d-afa3-462b-be16-965ed01590f8","Mostafa kamel mohamed",500000,156890,31.4],["a256a397-d23b-4eb2-bf49-f12743f6acd0","eslam magdy",250000,78540,31.4],["d1efa6ba-0b9f-4bdb-afd6-64db921e79f5","salem ahmed",1000000,236126,23.6],["3ccdc7cd-ea0d-4c81-b3c7-72cd2f8a4ada","Muhammed Ahmed Shawki",0,103873,0],["87896ea4-03da-460a-bfa4-795bda5a6f31","Ans mohamed gaber",0,4320,0],["351432c2-c97d-44b6-bcda-395dad4157ae","Fawry Agent",0,15180,0],["7d05f2fd-3f69-47e9-8fa1-359ee0d284bd","moamen ayman mahmoud",0,1685,0],["18a66adb-972a-446d-92ac-990d1705c805","Mohamed shehata mohamed",0,33576,0]]; // production commission_payouts, read 2026-11-25
   const TGT_OCT = [["ee37ae0e-094f-4c40-9925-16d5fc430111","Awad saeed zayed",550000,561892,102.2],["b632027f-fb37-404c-8968-3fab667237db","mohamed hamdi mohamed",1250000,1259530,100.8],["c7db46be-350a-4265-9664-0ac6439fc37c","Abdul-monem ahmed abdul-monem",500000,474817,95],["e5bb73bd-b8a2-4af6-8d1d-89e536501004","Wael Mogahed Mohamed El-Gazzar",1000000,942261,94.2],["2df4fd0a-2ef0-4b94-897e-1ad421d3e4a8","Mahmoud Hamdi Mohamed Haridi",980000,913007,93.2],["620f139b-ab4e-48ca-a7a0-26951b57fd15","MOSTAFA MOHAMED",1000000,923857,92.4],["45fd4ff7-9f31-434d-819f-aee81284ad40","Marawan Rashid Mohamed El-sayed",800000,738607,92.3],["6643898d-c2ca-4224-be0d-6aa868f7d0da","Tariq Hussein Mohamed Kamal",980000,896001,91.4],["60041172-77df-4397-8f1d-e34fcd32cade","Mina Girgis Fahim Hanna",2500000,2187136,87.5],["4e2bd32b-a1d8-4bc4-9c6e-6236d63af11b","Mohamed Eid Ismail",890000,753909,84.7],["5791abfd-38d4-4cc4-b7d4-0c9573310227","Hassan mokhtar hassan",2650000,2206765,83.3],["5bf5c436-a1b3-4967-a66c-38fffc2a5eb7","mahmoud ibrahim",2000000,1649275,82.5],["6f7d642f-235f-49b8-af01-c2a6c6decfec","Mostafa Abdul-rahman Muhammed El-hefnawi",2000000,1641890,82.1],["cc1a0933-2b0d-43cd-a801-ff0982d338e8","Mohamed Sami Mohamed Abdul-Hamid",890000,718153,80.7],["5ecb776d-7ef4-4891-8a1e-e5ddcb40fdec","Taha Mohamed Ahmed",1300000,1014429,78],["026bdbae-4396-4e07-a936-8d3140177d46","mohamed morsy el-sayed",980000,763631,77.9],["6da2d2d8-e5d1-4161-a46f-9c05aaa25268","SAFY ALDEEN TALAAT",400000,310020,77.5],["1aad7676-c772-4b68-811f-4634feb48d6b","mohamed ahmed ibrahim",1500000,1156851,77.1],["1d51b365-8610-4264-b204-7006d822a5eb","kareem saeed abdallah",750000,565863,75.4],["790df0a7-cad1-49c7-a7bf-bb1cfdc78a68","Abdul-maged Ibrahim Abdul-aziz",900000,675433,75],["30c735da-2b4b-4236-a771-d6c2f3c4da2e","Eslam tarek elsayed",1000000,741336,74.1],["2bf7400b-7013-4d2d-9de7-9c1bd66a3f78","Amr abdul-aziz",2600000,1920454,73.9],["9ab06bca-73c0-4b9d-a77b-d4077b401e87","Abbas Lotfy Abbas",3200000,2338365,73.1],["0749b8a6-2241-4821-9d90-a1a57f0c7b65","Ahmed wagdy",2000000,1423005,71.2],["0231d65b-4234-469b-b9ee-391b06cabed7","Ahmed Mohamed Abdelrahman",750000,533059,71.1],["233e1f04-1796-4c73-aadc-f446e8217b83","Youssef Mohamed Elsayed Morsi",1200000,852386,71],["77a9215a-853d-46fc-8c07-5258ec6e2883","Mahmoud Magdy Gaber Mohamed",800000,567131,70.9],["e9e0ed1e-2e11-46b1-a8c1-f379c79048a7","Ahmed khames mohamed",800000,397942,49.7],["b3591b05-4877-434d-b227-9201369fb09f","Mohamed Mahmoud ali Ammar",800000,266819,33.4],["d1efa6ba-0b9f-4bdb-afd6-64db921e79f5","salem ahmed",1000000,283387,28.3],["f6d2b086-e08a-4de5-8ccf-ec09f3397f92","Alaa Ali Abdul-hamid",800000,217076,27.1],["15de431e-e5f5-4032-a519-2cde3b689e28","Magdy mohamed khodier",1250000,162202,13],["e4b9c24b-09ef-41d2-9642-49ae92bcdab9","Yoseef mohamed mohamed",0,0,0],["b1c12cd7-f3dd-4ac0-8062-66f1d6fee686","ABDALLAH GALAL",0,0,0],["084566af-e8de-4d4c-98e0-617703e2c750","Ahmed Shaaban Mohamed Mohamed",980000,0,0],["87896ea4-03da-460a-bfa4-795bda5a6f31","Ans mohamed gaber",0,0,0],["351432c2-c97d-44b6-bcda-395dad4157ae","Fawry Agent",0,0,0],["18a66adb-972a-446d-92ac-990d1705c805","Mohamed shehata mohamed",0,0,0],["4c44432d-afa3-462b-be16-965ed01590f8","Mostafa kamel mohamed",0,283380,0],["3ccdc7cd-ea0d-4c81-b3c7-72cd2f8a4ada","Muhammed Ahmed Shawki",0,0,0],["15338dce-4f0e-4b75-8969-c871ff535e25","Muhammed Mahmoud Sayed",0,0,0],["5ff1fffd-b981-4a8c-aaf5-f68a02427e59","Shehab Hussien Mohamed",0,0,0]]; // production commission_payouts, read 2026-11-25
-  const TGT_NOV = [["4c44432d-afa3-462b-be16-965ed01590f8","Mostafa kamel mohamed",250000,237827,95.1],["084566af-e8de-4d4c-98e0-617703e2c750","Ahmed Shaaban Mohamed Mohamed",650000,520149,80],["5ecb776d-7ef4-4891-8a1e-e5ddcb40fdec","Taha Mohamed Ahmed",1500000,1156335,77.1],["2df4fd0a-2ef0-4b94-897e-1ad421d3e4a8","Mahmoud Hamdi Mohamed Haridi",900000,689016,76.6],["c7db46be-350a-4265-9664-0ac6439fc37c","Abdul-monem ahmed abdul-monem",750000,564939,75.3],["cc1a0933-2b0d-43cd-a801-ff0982d338e8","Mohamed Sami Mohamed Abdul-Hamid",800000,601190,75.1],["77a9215a-853d-46fc-8c07-5258ec6e2883","Mahmoud Magdy Gaber Mohamed",600000,435352,72.6],["026bdbae-4396-4e07-a936-8d3140177d46","mohamed morsy el-sayed",800000,577968,72.2],["45fd4ff7-9f31-434d-819f-aee81284ad40","Marawan Rashid Mohamed El-sayed",750000,533999,71.2],["6643898d-c2ca-4224-be0d-6aa868f7d0da","Tariq Hussein Mohamed Kamal",800000,567279,70.9],["e5bb73bd-b8a2-4af6-8d1d-89e536501004","Wael Mogahed Mohamed El-Gazzar",1500000,1008058,67.2],["1d51b365-8610-4264-b204-7006d822a5eb","kareem saeed abdallah",1000000,671398,67.1],["b3591b05-4877-434d-b227-9201369fb09f","Mohamed Mahmoud ali Ammar",500000,335046,67],["0231d65b-4234-469b-b9ee-391b06cabed7","Ahmed Mohamed Abdelrahman",1000000,657596,65.8],["2bf7400b-7013-4d2d-9de7-9c1bd66a3f78","Amr abdul-aziz",2500000,1613740,64.5],["4e2bd32b-a1d8-4bc4-9c6e-6236d63af11b","Mohamed Eid Ismail",800000,506508,63.3],["ee37ae0e-094f-4c40-9925-16d5fc430111","Awad saeed zayed",550000,341990,62.2],["b632027f-fb37-404c-8968-3fab667237db","mohamed hamdi mohamed",1500000,918393,61.2],["0749b8a6-2241-4821-9d90-a1a57f0c7b65","Ahmed wagdy",2000000,1217529,60.9],["6da2d2d8-e5d1-4161-a46f-9c05aaa25268","SAFY ALDEEN TALAAT",750000,448251,59.8],["5791abfd-38d4-4cc4-b7d4-0c9573310227","Hassan mokhtar hassan",2500000,1471527,58.9],["1aad7676-c772-4b68-811f-4634feb48d6b","mohamed ahmed ibrahim",1500000,875856,58.4],["60041172-77df-4397-8f1d-e34fcd32cade","Mina Girgis Fahim Hanna",2250000,1305707,58],["30c735da-2b4b-4236-a771-d6c2f3c4da2e","Eslam tarek elsayed",1000000,575622,57.6],["6f7d642f-235f-49b8-af01-c2a6c6decfec","Mostafa Abdul-rahman Muhammed El-hefnawi",2000000,1142398,57.1],["620f139b-ab4e-48ca-a7a0-26951b57fd15","MOSTAFA MOHAMED",1500000,847368,56.5],["9ab06bca-73c0-4b9d-a77b-d4077b401e87","Abbas Lotfy Abbas",3000000,1654949,55.2],["790df0a7-cad1-49c7-a7bf-bb1cfdc78a68","Abdul-maged Ibrahim Abdul-aziz",1000000,520325,52],["233e1f04-1796-4c73-aadc-f446e8217b83","Youssef Mohamed Elsayed Morsi",1500000,771346,51.4],["5bf5c436-a1b3-4967-a66c-38fffc2a5eb7","mahmoud ibrahim",2500000,1170908,46.8],["f6d2b086-e08a-4de5-8ccf-ec09f3397f92","Alaa Ali Abdul-hamid",550000,255401,46.4],["d1efa6ba-0b9f-4bdb-afd6-64db921e79f5","salem ahmed",750000,90619,12.1],["e9e0ed1e-2e11-46b1-a8c1-f379c79048a7","Ahmed khames mohamed",50000,3190,6.4]]; // production commission_payouts, read 2026-11-25
+  const TGT_NOV = [["2df4fd0a-2ef0-4b94-897e-1ad421d3e4a8","Mahmoud Hamdi Mohamed Haridi",900000,780414,86.7],["77a9215a-853d-46fc-8c07-5258ec6e2883","Mahmoud Magdy Gaber Mohamed",600000,517360,86.2],["084566af-e8de-4d4c-98e0-617703e2c750","Ahmed Shaaban Mohamed Mohamed",650000,559821,86.1],["cc1a0933-2b0d-43cd-a801-ff0982d338e8","Mohamed Sami Mohamed Abdul-Hamid",800000,677511,84.7],["026bdbae-4396-4e07-a936-8d3140177d46","mohamed morsy el-sayed",800000,666714,83.3],["4e2bd32b-a1d8-4bc4-9c6e-6236d63af11b","Mohamed Eid Ismail",800000,662933,82.9],["45fd4ff7-9f31-434d-819f-aee81284ad40","Marawan Rashid Mohamed El-sayed",750000,603016,80.4],["6643898d-c2ca-4224-be0d-6aa868f7d0da","Tariq Hussein Mohamed Kamal",800000,639097,79.9],["ee37ae0e-094f-4c40-9925-16d5fc430111","Awad saeed zayed",450000,355173,78.9],["0749b8a6-2241-4821-9d90-a1a57f0c7b65","Ahmed wagdy",2000000,1573557,78.7],["b3591b05-4877-434d-b227-9201369fb09f","Mohamed Mahmoud ali Ammar",500000,390017,78],["c7db46be-350a-4265-9664-0ac6439fc37c","Abdul-monem ahmed abdul-monem",750000,584264,77.9],["6da2d2d8-e5d1-4161-a46f-9c05aaa25268","SAFY ALDEEN TALAAT",650000,505154,77.7],["60041172-77df-4397-8f1d-e34fcd32cade","Mina Girgis Fahim Hanna",2250000,1710739,76],["1d51b365-8610-4264-b204-7006d822a5eb","kareem saeed abdallah",1000000,758952,75.9],["6f7d642f-235f-49b8-af01-c2a6c6decfec","Mostafa Abdul-rahman Muhammed El-hefnawi",1750000,1319135,75.4],["620f139b-ab4e-48ca-a7a0-26951b57fd15","MOSTAFA MOHAMED",1250000,920034,73.6],["5ecb776d-7ef4-4891-8a1e-e5ddcb40fdec","Taha Mohamed Ahmed",1800000,1324156,73.6],["5bf5c436-a1b3-4967-a66c-38fffc2a5eb7","mahmoud ibrahim",2000000,1464640,73.2],["b632027f-fb37-404c-8968-3fab667237db","mohamed hamdi mohamed",1500000,1089461,72.6],["e5bb73bd-b8a2-4af6-8d1d-89e536501004","Wael Mogahed Mohamed El-Gazzar",1600000,1155263,72.2],["9ab06bca-73c0-4b9d-a77b-d4077b401e87","Abbas Lotfy Abbas",3650000,2626308,72],["233e1f04-1796-4c73-aadc-f446e8217b83","Youssef Mohamed Elsayed Morsi",1250000,898848,71.9],["30c735da-2b4b-4236-a771-d6c2f3c4da2e","Eslam tarek elsayed",900000,645765,71.8],["790df0a7-cad1-49c7-a7bf-bb1cfdc78a68","Abdul-maged Ibrahim Abdul-aziz",1000000,713590,71.4],["5791abfd-38d4-4cc4-b7d4-0c9573310227","Hassan mokhtar hassan",2400000,1707698,71.2],["1aad7676-c772-4b68-811f-4634feb48d6b","mohamed ahmed ibrahim",1500000,1063043,70.9],["2bf7400b-7013-4d2d-9de7-9c1bd66a3f78","Amr abdul-aziz",2650000,1875810,70.8],["4c44432d-afa3-462b-be16-965ed01590f8","Mostafa kamel mohamed",500000,352357,70.5],["0231d65b-4234-469b-b9ee-391b06cabed7","Ahmed Mohamed Abdelrahman",1000000,700085,70],["f6d2b086-e08a-4de5-8ccf-ec09f3397f92","Alaa Ali Abdul-hamid",550000,296756,54],["d1efa6ba-0b9f-4bdb-afd6-64db921e79f5","salem ahmed",850000,261588,30.8],["e9e0ed1e-2e11-46b1-a8c1-f379c79048a7","Ahmed khames mohamed",150000,3190,2.1]]; // production commission_payouts — November FINAL (frozen Nov 30), read 2026-12-21
+  const TGT_DEC = [["77a9215a-853d-46fc-8c07-5258ec6e2883","Mahmoud Magdy Gaber Mohamed",500000,397910,79.6],["cc1a0933-2b0d-43cd-a801-ff0982d338e8","Mohamed Sami Mohamed Abdul-Hamid",1000000,771131,77.1],["6643898d-c2ca-4224-be0d-6aa868f7d0da","Tariq Hussein Mohamed Kamal",750000,569683,76],["233e1f04-1796-4c73-aadc-f446e8217b83","Youssef Mohamed Elsayed Morsi",750000,494705,66],["2df4fd0a-2ef0-4b94-897e-1ad421d3e4a8","Mahmoud Hamdi Mohamed Haridi",1000000,647175,64.7],["45fd4ff7-9f31-434d-819f-aee81284ad40","Marawan Rashid Mohamed El-sayed",1500000,965894,64.4],["5ecb776d-7ef4-4891-8a1e-e5ddcb40fdec","Taha Mohamed Ahmed",1000000,606052,60.6],["e9e03350-deca-4877-b438-50e0226629f3","Adham Osama Fathy",1000000,589008,58.9],["0231d65b-4234-469b-b9ee-391b06cabed7","Ahmed Mohamed Abdelrahman",1000000,583923,58.4],["620f139b-ab4e-48ca-a7a0-26951b57fd15","MOSTAFA MOHAMED",1000000,579195,57.9],["dbc36cc7-01f7-480c-9225-2c78d7ca7154","Mohamed Alaa Mohamed",250000,143373,57.3],["5791abfd-38d4-4cc4-b7d4-0c9573310227","Hassan mokhtar hassan",1500000,856085,57.1],["026bdbae-4396-4e07-a936-8d3140177d46","mohamed morsy el-sayed",500000,283843,56.8],["4e2bd32b-a1d8-4bc4-9c6e-6236d63af11b","Mohamed Eid Ismail",1000000,563588,56.4],["790df0a7-cad1-49c7-a7bf-bb1cfdc78a68","Abdul-maged Ibrahim Abdul-aziz",750000,418738,55.8],["6cbe01f6-55ea-4ab1-9e93-529254876718","Ahmed alaaeldien hassan",500000,273893,54.8],["ee37ae0e-094f-4c40-9925-16d5fc430111","Awad saeed zayed",500000,257711,51.5],["ee7a67f9-ffb9-4168-9b90-25c6eb9fef4a","ahmed yehia abdelmalek",750000,386234,51.5],["e5bb73bd-b8a2-4af6-8d1d-89e536501004","Wael Mogahed Mohamed El-Gazzar",1000000,498270,49.8],["2bf7400b-7013-4d2d-9de7-9c1bd66a3f78","Amr abdul-aziz",1500000,744921,49.7],["084566af-e8de-4d4c-98e0-617703e2c750","Ahmed Shaaban Mohamed Mohamed",1000000,477436,47.7],["5bf5c436-a1b3-4967-a66c-38fffc2a5eb7","mahmoud ibrahim",1500000,704486,47],["6f7d642f-235f-49b8-af01-c2a6c6decfec","Mostafa Abdul-rahman Muhammed El-hefnawi",1250000,577643,46.2],["1aad7676-c772-4b68-811f-4634feb48d6b","mohamed ahmed ibrahim",1250000,577077,46.2],["b632027f-fb37-404c-8968-3fab667237db","mohamed hamdi mohamed",1250000,576300,46.1],["4a7d7bd9-db44-45b1-8fd9-8b5cd4e95175","Mahdy Hisham Mohamed",250000,112785,45.1],["f6d2b086-e08a-4de5-8ccf-ec09f3397f92","Alaa Ali Abdul-hamid",500000,221036,44.2],["8ce9ccd6-4a6f-4d54-8443-3d9bb6da101d","samy mohamed abdelsalam",500000,197676,39.5],["b3591b05-4877-434d-b227-9201369fb09f","Mohamed Mahmoud ali Ammar",250000,97958,39.2],["9ab06bca-73c0-4b9d-a77b-d4077b401e87","Abbas Lotfy Abbas",1000000,351051,35.1],["1b9c4042-8e22-4835-ae01-db313d9dac98","mahmoud saeed torfa",500000,166099,33.2],["30c735da-2b4b-4236-a771-d6c2f3c4da2e","Eslam tarek elsayed",500000,163068,32.6],["1d51b365-8610-4264-b204-7006d822a5eb","kareem saeed abdallah",500000,150269,30.1],["435ae25a-4276-4227-84be-562f10139a57","Mohsen Mohamed abdallah",500000,145355,29.1],["0d0f975d-2591-4b47-b736-9e54966286c4","ahmed saber fergany",500000,145062,29],["c7db46be-350a-4265-9664-0ac6439fc37c","Abdul-monem ahmed abdul-monem",500000,135449,27.1],["1d79885a-b182-43cf-abdd-6e004e4e3453","yossef gamal eldeen",500000,52613,10.5],["f5be0faa-93b7-49e8-9e2b-972296012abf","Ahmed Talaat Awadallah",0,0,0],["6da2d2d8-e5d1-4161-a46f-9c05aaa25268","SAFY ALDEEN TALAAT",0,0,0]]; // production commission_payouts — December LIVE through Dec 21, read 2026-12-21
   const fmtPct = (v) => (v == null ? "—" : (Math.round(v * 10) / 10) + "%");
 let xMode = "egp"; // scatter X lens: "egp" | "pct"
 function drawScatter() {
   const rowsAll = visibleAgents();
   const pctMode = xMode === "pct";
-  const novById = Object.fromEntries(TGT_NOV.map((r) => [r[0], r]));
+  const novById = Object.fromEntries(TGT_DEC.map((r) => [r[0], r]));
   const rows = pctMode
     ? rowsAll.filter((r) => novById[r.a.agent_id]).map((r) => ({ ...r, pct: novById[r.a.agent_id][4], tNov: novById[r.a.agent_id][2], aNov: novById[r.a.agent_id][3] }))
     : rowsAll;
@@ -1007,17 +1008,17 @@ function drawScatter() {
         const r = p.data.raw, seg = SEG();
         return `<b>${p.name}</b> <span style="color:rgb(98,116,142)">· ${r.gov}</span><br/>` +
           (pctMode
-            ? `% of Nov target (live): <b>${fmtPct(r.pct)}</b> · target ${fmtEGP(r.tNov)} · actual ${fmtEGP(r.aNov)}<br/>`
+            ? `% of Dec target (live): <b>${fmtPct(r.pct)}</b> · target ${fmtEGP(r.tNov)} · actual ${fmtEGP(r.aNov)}<br/>`
             : `${seg.impactKpi}: <b>${fmtEGP(r.impact)} EGP</b><br/>` +
               (novById[r.a.agent_id]
-                ? `Nov target (live): <b>${fmtPct(novById[r.a.agent_id][4])}</b> of ${fmtEGP(novById[r.a.agent_id][2])} · actual ${fmtEGP(novById[r.a.agent_id][3])}<br/>`
-                : `Nov target: — (no Nov plan row)<br/>`)) +
+                ? `Dec target (live): <b>${fmtPct(novById[r.a.agent_id][4])}</b> of ${fmtEGP(novById[r.a.agent_id][2])} · actual ${fmtEGP(novById[r.a.agent_id][3])}<br/>`
+                : `Dec target: — (no Dec plan row)<br/>`)) +
           `${seg.utilShort}: <b>${fmtInt(r.clicks)}</b> · ${seg.ordersLbl}: ${fmtInt(r.orders)} · ${seg.visitsLbl}: ${fmtInt(r.visits)}<br/>` +
           `<span style="color:var(--brand)">click to open monthly story</span>`;
       },
     },
     xAxis: {
-      type: "value", name: pctMode ? "% of Nov target (live Nov 24)" : SEG().impactName, nameLocation: "middle",
+      type: "value", name: pctMode ? "% of Dec target (live Dec 21)" : SEG().impactName, nameLocation: "middle",
       nameGap: 28, min: pctMode ? 0 : (showLog ? 1 : 0), max: pctMode ? Math.ceil(Math.max(110, maxI * 1.06)) : (showLog ? undefined : Math.ceil(maxI * 1.06)),
       nameTextStyle: { ...axisFont },
       axisLabel: { ...axisFont, formatter: (v) => (pctMode ? v + "%" : fmtEGP(v)) },
@@ -1060,7 +1061,7 @@ function drawScatter() {
   }, { notMerge: true });
 
   document.getElementById("railSub").textContent =
-    `${rows.length} in view` + (dropped ? ` (+${dropped}${pctMode ? " without Nov target" : " at 0"})` : "");
+    `${rows.length} in view` + (dropped ? ` (+${dropped}${pctMode ? " without Dec target" : " at 0"})` : "");
   document.getElementById("chartTitle").textContent = `${SEG().impactKpi} × ${SEG().utilName}`;
 }
 
@@ -1503,7 +1504,7 @@ function renderReportInner() {
     `This report tracks the feature across the three sales channels: <b>Sales (Presell PWA)</b>, <b>Telesales</b> and <b>Fulfillment (CashVan)</b>. ` +
     `Since launch: <b>${everUnlocked} sales agents have unlocked</b>, the card has been opened <b>12,534 times</b> across the three apps, and revenue per continuing agent moved <b>${fmtEGP(beforeAvg)} → ${fmtEGP(afterAvg)}</b> (and October — the card's first full month — was our best revenue month so far).`;
 
-  document.getElementById("repStamp").textContent = `updated ${new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}, with data through 22 November`;
+  document.getElementById("repStamp").textContent = `updated ${new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}, targets live through 21 December; engagement series end 22 November`;
 
   // ════════ SECTION 1 — daily tracking: four commission surfaces + field revenue ════════
   const dayLabels = [];
@@ -1559,19 +1560,19 @@ function renderReportInner() {
   }, { notMerge: true });
 
   // per-agent achievement: how much of HIS target he achieved — Nov live vs Oct final
-  const achvRows = [...TGT_NOV].sort((a, b) => b[4] - a[4]);
-  const achvOct = Object.fromEntries(TGT_OCT.map((r) => [r[0], r[4]]));
+  const achvRows = [...TGT_DEC].sort((a, b) => b[4] - a[4]);
+  const achvPrev = Object.fromEntries(TGT_NOV.map((r) => [r[0], r[4]]));
   const achvColor = (v) => (v >= 70 ? "rgb(0,163,109)" : v >= 50 ? "rgb(220,163,49)" : "rgb(244,124,107)");
   const achv = repChart("repAchv");
   achv.setOption({
     animation: false,
-    legend: { top: 0, left: 4, itemWidth: 14, textStyle: { ...axisFont }, data: ["November (live Nov 24)", "October (final)"] },
+    legend: { top: 0, left: 4, itemWidth: 14, textStyle: { ...axisFont }, data: ["December (live Dec 21)", "November (final)"] },
     tooltip: {
       trigger: "axis", backgroundColor: "rgb(255,255,255)", borderColor: "rgb(226,232,240)", borderRadius: 12,
       textStyle: { fontSize: 12, color: "rgb(2,6,24)" },
       formatter: (ps) => {
         const name = ps[0].axisValue;
-        const nov = TGT_NOV.find((r) => r[1] === name);
+        const nov = TGT_DEC.find((r) => r[1] === name);
         let out = `<b>${name}</b> — target ${nov ? fmtEGP(nov[2]) : "—"}<br/>`;
         for (const p of ps) out += `<span style="color:${p.color}">■</span> ${p.seriesName}: <b>${fmtPct(p.value)}</b><br/>`;
         return out;
@@ -1581,8 +1582,8 @@ function renderReportInner() {
     xAxis: { type: "category", data: achvRows.map((r) => r[1]), axisLabel: { ...axisFont, fontSize: 9, interval: 0, rotate: 55 }, axisLine: { lineStyle: { color: "rgb(226,232,240)" } }, axisTick: { show: false } },
     yAxis: { type: "value", axisLabel: { ...axisFont, formatter: (v) => v + "%" }, splitLine: { lineStyle: { color: "rgb(226,232,240)" } } },
     series: [
-      { name: "November (live Nov 24)", type: "bar", data: achvRows.map((r) => ({ value: r[4], target: r[2], actual: r[3] })), barMaxWidth: 16, itemStyle: { color: (p) => achvColor(p.value) }, markLine: { silent: true, symbol: "none", lineStyle: { color: "rgb(38,60,84)", type: "dashed", width: 1.5 }, label: { show: true, position: "insideEndTop", formatter: "70% unlock line", fontSize: 10, color: "rgb(38,60,84)" }, data: [{ yAxis: 70 }] } },
-      { name: "October (final)", type: "bar", data: achvRows.map((r) => achvOct[r[0]] ?? 0), barMaxWidth: 16, itemStyle: { color: "rgb(154,179,187)" } },
+      { name: "December (live Dec 21)", type: "bar", data: achvRows.map((r) => ({ value: r[4], target: r[2], actual: r[3] })), barMaxWidth: 16, itemStyle: { color: (p) => achvColor(p.value) }, markLine: { silent: true, symbol: "none", lineStyle: { color: "rgb(38,60,84)", type: "dashed", width: 1.5 }, label: { show: true, position: "insideEndTop", formatter: "70% unlock line", fontSize: 10, color: "rgb(38,60,84)" }, data: [{ yAxis: 70 }] } },
+      { name: "November (final)", type: "bar", data: achvRows.map((r) => achvPrev[r[0]] ?? 0), barMaxWidth: 16, itemStyle: { color: "rgb(154,179,187)" } },
     ],
   }, { notMerge: true });
 
@@ -1614,20 +1615,9 @@ function renderReportInner() {
 
   // ════════ SECTION 2 — unlock-day table (fastest first, colored, weekly stats, derived table) ════════
   // derived crossings computed from daily actuals vs commission-plan targets (see repDerived note)
-  const TSL_UNLOCK = [ // engine route-based payout records (production) — NOT the ETL proxy
-    ["yasmen badr abduelaty","Oct",4000000,null,89.2,false,89.2],
-    ["hayah kamal","Oct",4500000,null,77.0,false,77.0],
-    ["tasneem mahrez","Oct",12750000,null,72.1,false,72.1],
-    ["walaa abdeluhamied","Oct",7000000,null,71.1,false,71.1],
-    ["asmaa elsayed elshamrokh","Oct",12750000,null,70.4,false,70.4],
-    ["asmaa elsayed elshamrokh","Nov",8000000,null,70.4,true,70.4],
-    ["tasneem mahrez","Nov",6000000,null,70.3,true,70.3],
-    ["walaa abdeluhamied","Nov",7000000,null,62.1,true,62.1],
-    ["hayah kamal","Nov",4000000,null,60.1,true,60.1],
-    ["yasmen badr abduelaty","Nov",5000000,null,57.1,true,57.1],
-  ];
+  const TSL_UNLOCK = [["asmaa elsayed elshamrokh","Nov",7050000,null,98.4,false,98.4],["Habiba Adel Gaber AbdAllah","Nov",1500000,null,84.9,false,84.9],["yasmen badr abduelaty","Nov",4600000,null,72.6,false,72.6],["hayah kamal","Nov",3900000,null,71.7,false,71.7],["Manar Ashraf Ibrahim","Nov",3250000,null,70.5,false,70.5],["walaa abdeluhamied","Nov",7000000,null,70.4,false,70.4],["Rewan Hamdy Abdelhameed","Nov",4750000,null,70.4,false,70.4],["tasneem mahrez","Nov",7950000,null,70.2,false,70.2],["Manar Ashraf Ibrahim","Dec",3500000,null,65.7,true,65.7],["Habiba Adel Gaber AbdAllah","Dec",2000000,null,64.1,true,64.1],["yasmen badr abduelaty","Dec",1500000,null,58,true,58],["Rewan Hamdy Abdelhameed","Dec",3000000,null,56.5,true,56.5],["tasneem mahrez","Dec",3000000,null,54.3,true,54.3],["hayah kamal","Dec",8000000,null,53.5,true,53.5],["walaa abdeluhamied","Dec",2000000,null,46.2,true,46.2],["asmaa elsayed elshamrokh","Dec",7000000,null,45.6,true,45.6]]; // engine payout records (production) — Nov FINAL: 8/8 crossed on personalized targets; Dec live through Dec 21
 
-  const FUL_UNLOCK = []; /* production targets for Oct AND Nov are still the flat 70-carton placeholder rows (pre-carton era) — actuals run 100×+ above them, so a 70% crossing can't be derived honestly until targets are re-entered as cartons (DIS-1273 runbook). Telesales rows below remain valid. */
+  const FUL_UNLOCK = [["Mahmoud sayed mahmoud","Nov",4000,null,111,false,111],["Ahmed Youssef Mohamed Attia","Nov",4000,null,111,false,111],["ABDALLAH GALAL","Nov",4000,null,111,false,111],["Mohamed Shaaban Salama","Nov",4000,null,111,false,111],["Ahmed saeed sayed","Nov",4000,null,110,false,110],["hussien hesham ahmed","Nov",4000,null,110,false,110],["Mohamed Adel Abdelhamed","Nov",4000,null,109,false,109],["Saeed Ibrahim Mohamed","Nov",4000,null,109,false,109],["Mohamed shehata mohamed","Nov",4000,null,108,false,108],["Shehab Hussien Mohamed","Nov",4000,null,108,false,108],["Yoseef mohamed mohamed","Nov",4000,null,107,false,107],["Muhammed Ahmed Shawki","Nov",4000,null,107,false,107],["Mahmoud Ashraf Ramadan Youssef","Nov",4000,null,104,false,104],["Ans mohamed gaber","Nov",4000,null,103,false,103],["Muhammed Mahmoud Sayed","Nov",4000,null,92,false,92],["Abdullah Magdy Abdul-hakim Mohamed","Nov",4000,null,90,false,90],["moamen ayman mahmoud","Nov",4000,null,80,false,80],["Mohamed Abdul-halim Ramadan","Nov",4000,null,74,false,74],["Ahmed Refaat Ibrahim Abdul-motaleb","Nov",4000,null,74,false,74],["Mohamed Rashid Mohamed","Nov",4000,null,66,false,66],["Mohamed Mohamed Abdelfatah","Nov",4000,null,64,false,64],["Ahmed fouad ismail","Nov",4000,null,62,false,62],["Mohamed Abdo Mohamed Ali","Nov",4000,null,55,false,55],["Mohamed Ahmed Mohamed Abdel Wahed","Nov",4000,null,51,false,51],["Mostafa Abdul-rahman Abdul-hamid","Nov",4000,null,50,false,50],["Amr Mahmoud Hassan","Nov",4000,null,36,false,36],["Ziad Mostafa El-sayed","Nov",4000,null,14,false,14],["omar  abdelrhman abdul-hamid","Nov",4000,null,12,false,12],["Omar Shaaban Fahmy","Nov",4000,null,12,false,12]]; // November FINAL from the engine — real 4,000-carton targets (19 of 29 crossed; fleet delivered 145,285 cartons vs 116,000 targeted). December rows not yet entered.
   const FUL_UNUSED = [
     ["Muhammed Ahmed Shawki","Nov",3000,3,71.7,false,189.3],
     ["Ahmed Youssef Mohamed Attia","Nov",3000,4,71.3,false,284.9],
@@ -1699,7 +1689,7 @@ function renderReportInner() {
   const uMedDay = uDays.length ? uDays[Math.floor(uDays.length / 2)] : 0;
   const uAvgDay = uEvCount ? Math.round((uDaySum / uEvCount) * 10) / 10 : 0;
   document.getElementById("unlockLede").innerHTML =
-    `${unlockRows.length} sales agents have crossed the <b>70% threshold</b> at least once — <b>ordered fastest unlock first</b>, each day colored by speed (green ≤ day 15, amber 16–25, red after 25). Across all ${uEvCount} unlock events the average crossing lands on <b>day ${uAvgDay}</b> (median day ${uMedDay}) — the month-end pattern in one number. Telesales and fulfillment agents open commission screens too (section 1), but their apps don't emit an unlock event — their crossings are in the second table below (telesales from the engine's own records, fulfillment pending real targets).`;
+    `${unlockRows.length} sales agents have crossed the <b>70% threshold</b> at least once — <b>ordered fastest unlock first</b>, each day colored by speed (green ≤ day 15, amber 16–25, red after 25). Across all ${uEvCount} unlock events the average crossing lands on <b>day ${uAvgDay}</b> (median day ${uMedDay}) — the month-end pattern in one number. Telesales and fulfillment agents open commission screens too (section 1), but their apps don't emit an unlock event — their crossings are in the second table below (telesales and November fulfillment from the engine's own records; December fulfillment rows pending).`;
   document.getElementById("unlockStats").innerHTML =
     `<div class="rep-kpi"><div class="l">Week 1 · days 1–7</div><div class="v">${uWk[0]}</div><div class="d" style="color:var(--muted-foreground)">unlock events</div></div>` +
     `<div class="rep-kpi"><div class="l">Week 2 · days 8–14</div><div class="v">${uWk[1]}</div><div class="d" style="color:var(--muted-foreground)">unlock events</div></div>` +
@@ -1738,7 +1728,7 @@ function renderReportInner() {
     DERIVED.map((r) =>
       `<tr><td><b>${r.name}</b></td><td>${r.ch}</td><td>${r.month}</td><td class="num">${r.ch === "Telesales" ? fmtEGP(r.target) : fmtInt(r.target) + " cartons"}</td><td>${derCell(r)}</td></tr>`
     ).join("") + `</tbody></table></div>` +
-    `<p class="rep-note"><b>How this is derived:</b> both apps already show commission progress — the only missing piece is the unlock event (card 4). Until it ships, the day here is derived: the first day the agent's cumulative month actual (telesales delivered orders value from the analytics tables) reached <b>70% of their commission-plan target</b>; November counts through Nov 22 (analytics daily data). <b>Fulfillment: omitted rather than faked</b> — production targets for October AND November are still the flat 70-carton placeholder rows (pre-carton era), and actuals run 100×+ above them, so no honest per-agent crossing exists until targets are re-entered as cartons (the runbook from the carton switch). <b>Telesales rows read from the engine's own route-based payout records</b> — the orders-value proxy understated actuals 6–12×. October: <b>5 of 5 crossed</b> (89.2 / 77.0 / 72.1 / 71.1 / 70.4%). November live: <b>2 of 5 crossed</b> (asmaa 70.4%, tasneem 70.3%) as of Nov 24 — the other three (62.1 / 60.1 / 57.1%) are the manager-diagnostic cases. Daily crossing days need the unlock event (card 4); targets still need per-agent calibration for fairness (bars range 4M–12.75M).</p>`;
+    `<p class="rep-note"><b>How this is derived:</b> both apps already show commission progress — the only missing piece is the unlock event (card 4). Until it ships, the day here is derived: the first day the agent's cumulative month actual (telesales delivered orders value from the analytics tables) reached <b>70% of their commission-plan target</b>; <b>Telesales rows read from the engine's own route-based payout records.</b> October: 5 of 5 crossed. November (final): <b>8 of 8 crossed</b> — the roster grew to 8 and the per-agent recalibration landed (personalized targets; asmaa 98.4%, Habiba 84.9%). December live: 0 of 8 crossed yet (top 65.7% mid-month). <b>Fulfillment (November, final): 19 of 29 crossed</b> their real 4,000-carton targets — the fleet delivered 145,285 cartons against 116,000 targeted. December fulfillment rows are not yet entered. Daily crossing days need the unlock event (card 3).</p>`;
 
   // ════════ SECTION 2.5 — unlock behavior (histogram + pre/post engagement)
   const behMonths = { sep: { start: 0, len: 30 }, oct: { start: 30, len: 31 }, nov: { start: 61, len: 22 } };
@@ -1806,8 +1796,8 @@ function renderReportInner() {
 
   // ════════ SECTION 3 — before vs after the Sep 20 release: FULL months, every channel ════════
   const BEFORE_MS = ["2026-07", "2026-08"];
-  const AFTER_MS = ["2026-09", "2026-10", "2026-11"];
-  const AFTER_DIV = 2.73; // Sep + Oct + Nov prorated to 22/30 of a month
+  const AFTER_MS = ["2026-09", "2026-10", "2026-11", "2026-12"];
+  const AFTER_DIV = 3.68; // Sep + Oct + Nov full + December prorated to 21/31
   const m3Sum = (a, ms, k) => (a.monthly ?? []).filter((m) => ms.includes(m.month.slice(0, 7))).reduce((s, m) => s + Number(m[k] || 0), 0);
   const CH3 = [
     { key: "field", label: "Field sales", types: ["sales_agent"], k: "impact", unit: "EGP" },
@@ -1860,9 +1850,9 @@ function renderReportInner() {
     chStats.map(chLine).join("") + `</tbody></table></div>`;
   const f3 = chStats[0];
   document.getElementById("weekLede").innerHTML =
-    `The full-month picture, every channel: for each <b>continuing agent</b> (had activity in both windows), the <b>before</b> average is Jul + Aug ÷ 2 and the <b>after</b> average is Sep + Oct + November ÷ ${AFTER_DIV} (November prorated to Nov 22). Field sales: <b>${f3.improved} of ${f3.rows.length} continuing agents improved</b> vs their own before-average (${f3.declined} declined, ${f3.flat} within ±5%) — and the same honest split is shown per channel below and in the chart. October was our <b>best revenue month so far</b> and the card's first full month — whether that's the feature or the market, this per-agent split is the evidence base, and the names behind it are in section 6.`;
+    `The full-month picture, every channel: for each <b>continuing agent</b> (had activity in both windows), the <b>before</b> average is Jul + Aug ÷ 2 and the <b>after</b> average is Sep + Oct + November ÷ ${AFTER_DIV} (December prorated to Dec 21). Field sales: <b>${f3.improved} of ${f3.rows.length} continuing agents improved</b> vs their own before-average (${f3.declined} declined, ${f3.flat} within ±5%) — and the same honest split is shown per channel below and in the chart. October was our <b>best revenue month so far</b> and the card's first full month — whether that's the feature or the market, this per-agent split is the evidence base, and the names behind it are in section 6.`;
   document.getElementById("weekNote").innerHTML =
-    `<b>How to read this:</b> per-agent averages remove roster noise (leavers and joiners don't move these numbers). ±5% counts as flat so one good Friday can't fake a trend. Continuing-only means agents active in both windows — part-months never compare against full ones. Telesales and fulfillment agents already see commission progress in their apps; the unlock event is the only missing piece (card 4). Until it ships, we can't split their before/after by unlockers, so it reads as channel momentum. November is prorated through Nov 22 and will grow as the month closes.`;
+    `<b>How to read this:</b> per-agent averages remove roster noise (leavers and joiners don't move these numbers). ±5% counts as flat so one good Friday can't fake a trend. Continuing-only means agents active in both windows — part-months never compare against full ones. Telesales and fulfillment agents already see commission progress in their apps; the unlock event is the only missing piece (card 4). Until it ships, we can't split their before/after by unlockers, so it reads as channel momentum. December is prorated through Dec 21 and will grow as the month closes.`;
 
   // ════════ SECTION 4 — engagement per channel: counts, weekly stack, who needs a push
   // Presell EU extras (project 3854972, Sep 1 – Nov 22): celebration + popup events
@@ -1947,8 +1937,8 @@ function renderReportInner() {
   ].map(li).join("");
   document.getElementById("engFul").innerHTML = [
     li(`<b>Tracking from Nov 1</b> (real ship date). <b>284 taps</b> by <b>${fulEver} matched agents</b> of 47 tracked — some CashVan devices match no current agent (roster cleanup, section 7).`),
-    li(`<b>Derived crossings: not computable yet</b> — production fulfillment targets are still the flat 70-carton placeholder (Oct AND Nov) while actuals run in the thousands. Re-enter targets as cartons and this page derives unlocks automatically.`),
-    li(`<b>Needs a push now:</b> 32 target rows exist for 47 tracked delivery agents — and until real carton targets are entered, judge fulfillment on delivered volume (section 4's before/after: +31%).`),
+    li(`<b>November (final): 19 of 29 crossed</b> their real 4,000-carton targets — the fleet delivered 145,285 cartons against 116,000 targeted (top agent 111%). December rows not yet entered.`),
+    li(`<b>Needs a push now:</b> enter the December fulfillment plan rows — 29 agents proved they play honestly in November (2.5K–10K cartons each); December sits out until rows exist.`),
   ].map(li).join("");
 
   // ════════ SECTION 6 — movers: top 5 up + top 5 down, ranked by %, values with units, reasons + actions
@@ -2111,10 +2101,10 @@ function renderReportInner() {
       badge: ["strong", "Strong evidence"],
     },
     {
-      t: `Rescue program: everyone below the bar — ${TGT_NOV.filter((r) => r[4] < 70).length} sales, 3 telesales, 32 fulfillment below it.`,
-      problem: `Production (Nov 24): <b>${TGT_NOV.filter((r) => r[4] >= 70).length} of ${TGT_NOV.length} sales agents already crossed 70%</b> — ${TGT_NOV.filter((r) => r[4] < 70).length} haven't, and their names with work status are in the table below this card. <b>Telesales: 3 of 5 still below the bar</b> (asmaa & tasneem already crossed — the engine's route-based actuals make the game playable; targets need per-agent calibration for fairness). <b>Fulfillment can't play yet</b>: targets are still flat 70-carton placeholder rows.`,
+      t: `Rescue program: everyone below the bar — ${TGT_DEC.filter((r) => r[4] < 70).length} sales, 8 telesales mid-month, fulfillment Dec rows pending.`,
+      problem: `Production (Dec 21): <b>${TGT_DEC.filter((r) => r[4] >= 70).length} of ${TGT_DEC.length} sales agents crossed so far in December</b> (November finished 30 of 33 — 91%), ${TGT_DEC.filter((r) => r[4] < 70).length} are below the bar mid-month, names with work status in the table below. <b>Telesales: 8 mid-month, none crossed yet</b> (top 65.7%) — November finished <b>8 of 8</b> after the per-agent recalibration landed; fair bars are proven. <b>Fulfillment: December rows not yet entered</b> — November ran on real 4,000-carton targets and 19 of 29 crossed.`,
       why: `These are the cheapest wins in the system — the sales names below the bar already sell at roughly half to two-thirds of target, so the gap is cadence, not capability. The two blocked channels need their targets fixed before any coaching there can count.`,
-      solution: `<b>Sales:</b> supervisor deals with a weekly number per agent. <b>Telesales:</b> calibrate per-agent targets for fairness, then push the three below-bar TAs (manager diagnostic first). <b>Fulfillment:</b> re-enter targets as cartons, then the same program applies.`,
+      solution: `<b>Sales:</b> supervisor deals with a weekly number per agent. <b>Telesales:</b> push the eight mid-month TAs — the recalibration landed and November proved 8/8 with fair bars. <b>Fulfillment:</b> re-enter targets as cartons, then the same program applies.`,
       when: `Deals start day 1 of ${NEXT_M} with the day-15 checkpoint; target fixes land before <b>1 ${NEXT_M}</b>.`,
       how: `Export the names table below (each agent's Nov %, whether they ever unlocked before, and whether they're still working), hand each supervisor only their rows, and track the merged table in ${NEXT_M} — success = the below-bar count halves.`,
       badge: ["strong", "Strong evidence"],
@@ -2158,19 +2148,19 @@ function renderReportInner() {
     `</div><span class="ev ${r.badge[0]}">${r.badge[1]}</span></div></div>`
   ).join("");
   // rescue names: the sales agents below the bar in November, with work status
-  const novBelow = TGT_NOV.filter((r) => r[4] < 70);
+  const novBelow = TGT_DEC.filter((r) => r[4] < 70);
   const rnDays = (id) => { const a = DATA.agents.find((x) => x.agent_id === id); if (!a?.last_active) return [null, "n"]; const d = Math.max(0, Math.round((new Date() - new Date(String(a.last_active).slice(0, 10) + "T00:00:00")) / 86400000)); return [d, d <= 30 ? "a" : d <= 60 ? "s" : "l"]; };
   const rnLbl = { a: "Active", s: "Slipping", l: "Likely left", n: "No date" };
   document.getElementById("rescueNames").innerHTML =
-    `<h3 style="margin:16px 0 8px;font-size:15px">The ${novBelow.length} sales agents below the bar (Nov 24) — are they still working?</h3>` +
-    `<div class="unlock-tbl"><table><thead><tr><th>Agent</th><th class="num">Nov target</th><th class="num">Actual</th><th class="num">Nov %</th><th>Unlocked before?</th><th class="num">Last order (days)</th><th>Status</th></tr></thead><tbody>` +
+    `<h3 style="margin:16px 0 8px;font-size:15px">The ${novBelow.length} sales agents below the bar (Dec 21) — are they still working?</h3>` +
+    `<div class="unlock-tbl"><table><thead><tr><th>Agent</th><th class="num">Dec target</th><th class="num">Actual</th><th class="num">Dec %</th><th>Unlocked before?</th><th class="num">Last order (days)</th><th>Status</th></tr></thead><tbody>` +
     novBelow.slice().sort((x, y) => y[4] - x[4]).map((r) => {
       const [d, st] = rnDays(r[0]);
       const u = UNLOCK_DAYS[r[0]];
       return `<tr><td><b>${r[1]}</b></td><td class="num">${fmtEGP(r[2])}</td><td class="num">${fmtEGP(r[3])}</td><td class="num"><b class="pct ${r[4] >= 50 ? "mid" : "down"}">${fmtPct(r[4])}</b></td><td>${u ? "Sep/Oct ✓" : "never"}</td><td class="num">${d ?? "—"}</td><td><span class="st ${st}">${rnLbl[st]}</span></td></tr>`;
     }).join("") +
     `</tbody></table></div>` +
-    `<p class="rep-note">"Last order" = days since the agent's newest business activity (data through Nov 22). Statuses use the same working rule as the zero-open table: ≤30 active · 31–60 slipping · >60 likely left.</p>`;
+    `<p class="rep-note">"Last order" = days since the agent's newest business activity (data through Dec 21). Statuses use the same working rule as the zero-open table: ≤30 active · 31–60 slipping · >60 likely left.</p>`;
 
   document.getElementById("recoAlso").innerHTML =
     `<b>Also worth a look (not sized):</b> 4 CashVan phones that tap the commission tab but don't match any current delivery agent (likely ex-staff — clean the device list); telesales agents have no governorate mapping yet (they show as "Other"); and a weekly "days-to-unlock" leaderboard inside the Presell PWA.`;
@@ -2193,7 +2183,7 @@ function renderReportInner() {
   const grpLabel = { hi: "Unlocked (≥70%)", s: "Near miss (50–70%)", l: "Missed (<50%)", n: "No target set" };
 
   document.getElementById("tgtLede").innerHTML =
-    "The unlock story in section 2 is the tip of the target story. Here is the full picture from the commission engine's own records: <b>who is against which target</b>, who crossed the bar in October (final), where November stands as of Nov 24 (production), <b>why</b> the rest fall short — and one concrete plan to turn achievers into repeaters. Pulling the missers over the line is the rescue program (card 2 above).";
+    "The unlock story in section 2 is the tip of the target story. Here is the full picture from the commission engine's own records: <b>who is against which target</b>, who crossed the bar in October (final), where December stands as of Dec 21 (production; November finished 30 of 33 crossed — 91%), <b>why</b> the rest fall short — and one concrete plan to turn achievers into repeaters. Pulling the missers over the line is the rescue program (card 2 above).";
 
   // ── how the mechanic works
   document.getElementById("tgtHow").innerHTML =
@@ -2213,15 +2203,15 @@ function renderReportInner() {
 
   // ── ONE merged table: September | October | November straight from the commission plan
   const mergedMap = new Map();
-  for (const [arr, key] of [[TGT_SEP, "sep"], [TGT_OCT, "oct"], [TGT_NOV, "nov"]])
+  for (const [arr, key] of [[TGT_SEP, "sep"], [TGT_OCT, "oct"], [TGT_NOV, "nov"], [TGT_DEC, "dec"]])
     for (const [id, name, tgt, act, pct] of arr) {
-      const m = mergedMap.get(id) ?? { id, name, sep: null, oct: null, nov: null };
+      const m = mergedMap.get(id) ?? { id, name, sep: null, oct: null, nov: null, dec: null };
       m[key] = [tgt, act, pct];
       mergedMap.set(id, m);
     }
   const TGT_ALL = [...mergedMap.values()].sort((a, b) => a.name.localeCompare(b.name));
   const mTot = (arr) => { const w = arr.filter((r) => r[2] > 0); return { n: w.length, t: w.reduce((s, r) => s + r[2], 0), a: w.reduce((s, r) => s + r[3], 0) }; };
-  const totSep = mTot(TGT_SEP), totOct = mTot(TGT_OCT), totNov = mTot(TGT_NOV);
+  const totSep = mTot(TGT_SEP), totOct = mTot(TGT_OCT), totNov = mTot(TGT_NOV), totDec = mTot(TGT_DEC);
   const totCell = (x) => `<td class="num">${fmtEGP(x.t)}</td><td class="num">${fmtEGP(x.a)}</td><td class="num"><b class="pct ${x.a / x.t >= 0.7 ? "up" : x.a / x.t >= 0.5 ? "mid" : "down"}">${fmtPct((x.a / x.t) * 100)}</b></td>`;
   const tgtCell = (mArr, idx) => mArr
     ? `<td class="num">${fmtEGP(mArr[idx])}</td>`
@@ -2238,27 +2228,27 @@ function renderReportInner() {
       `<div class="rep-kpi"><div class="l">September · unlocked</div><div class="v">${TGT_SEP.filter((r) => r[4] >= 70).length}</div><div class="d" style="color:var(--muted-foreground)">of ${TGT_SEP.length} — in only 11 days (card shipped Sep 20)</div></div>` +
       `<div class="rep-kpi"><div class="l">October · unlocked</div><div class="v">${octHi.length}</div><div class="d" style="color:var(--muted-foreground)">of ${TGT_OCT.length} — first fully-played month</div></div>` +
       `<div class="rep-kpi"><div class="l">October · missed or no target</div><div class="v">${octMiss.length + octNone.length}</div><div class="d" style="color:var(--muted-foreground)">${octMiss.filter((r) => r[2] > 0).length} under 70% with a target · ${octNone.length} with no target at all</div></div>` +
-      `<div class="rep-kpi"><div class="l">November · live (Nov 24)</div><div class="v">${fmtPct(Math.max(...TGT_NOV.map((r) => r[4])))}</div><div class="d" style="color:var(--muted-foreground)">current leader — month-end push still ahead</div></div>` +
+      `<div class="rep-kpi"><div class="l">December · live (Dec 21)</div><div class="v">${fmtPct(Math.max(...TGT_DEC.map((r) => r[4])))}</div><div class="d" style="color:var(--muted-foreground)">current leader — month-end push still ahead</div></div>` +
     `</div>` +
-    `<div class="unlock-tbl tgt-tbl" style="margin-top:12px"><table><thead><tr><th>Agent</th><th class="num">Sep target</th><th class="num">Sep achieved</th><th class="num">Sep %</th><th class="num">Oct target</th><th class="num">Oct achieved</th><th class="num">Oct %</th><th class="num">Nov target</th><th class="num">Nov achieved</th><th class="num">Nov %</th></tr></thead><tbody>` +
+    `<div class="unlock-tbl tgt-tbl" style="margin-top:12px"><table><thead><tr><th>Agent</th><th class="num">Sep target</th><th class="num">Sep achieved</th><th class="num">Sep %</th><th class="num">Oct target</th><th class="num">Oct achieved</th><th class="num">Oct %</th><th class="num">Nov target</th><th class="num">Nov achieved</th><th class="num">Nov %</th><th class="num">Dec target</th><th class="num">Dec achieved</th><th class="num">Dec %</th></tr></thead><tbody>` +
     TGT_ALL.map((m) =>
       `<tr><td><b>${m.name}</b></td>` +
       tgtCell(m.sep, 0) + tgtCell(m.sep, 1) + pctCell(m.sep) +
       tgtCell(m.oct, 0) + tgtCell(m.oct, 1) + pctCell(m.oct) +
-      tgtCell(m.nov, 0) + tgtCell(m.nov, 1) + pctCell(m.nov) +
+      tgtCell(m.nov, 0) + tgtCell(m.nov, 1) + pctCell(m.nov) + tgtCell(m.dec, 0) + tgtCell(m.dec, 1) + pctCell(m.dec) +
     `</tr>`).join("") +
-    `<tr><td><b>Totals · agents with a target</b> (Sep ${totSep.n} · Oct ${totOct.n} · Nov ${totNov.n})</td>` + totCell(totSep) + totCell(totOct) + totCell(totNov) + `</tr></tbody></table></div>` +
+    `<tr><td><b>Totals · agents with a target</b> (Sep ${totSep.n} · Oct ${totOct.n} · Nov ${totNov.n} · Dec ${totDec.n})</td>` + totCell(totSep) + totCell(totOct) + totCell(totNov) + totCell(totDec) + `</tr></tbody></table></div>` +
     `<p class="rep-note">All targets, achieved values and percentages come straight from the commission plan (the engine's own records — not estimates). <b>September covered the full month but the card only shipped on Sep 20</b> — 20 agents still crossed 70% in the 11 days that followed. "No target" = the agent had no plan row that month, so the percentage could not exist — Mostafa kamel sold ${fmtEGP(283380)} in October with no target and couldn't unlock. Green ≥ 70% (unlocked), amber ≥ 50%, red below, "—" = no plan row that month.</p>`;
 
   // ── November (live through 22 Nov) — status cards (full numbers live in the merged table)
-  const novRows = [...TGT_NOV].sort((x, y) => y[4] - x[4]);
-  const octPct = Object.fromEntries(TGT_OCT.map((r) => [r[0], r[4]]));
+  const novRows = [...TGT_DEC].sort((x, y) => y[4] - x[4]);
+  const octPct = Object.fromEntries(TGT_NOV.map((r) => [r[0], r[4]])); // previous month (Nov final) for the pace bucket
   document.getElementById("tgtNov").innerHTML =
-    `<h3 style="margin:18px 0 8px;font-size:16px">November (live, through Nov 24) — read from production, same source as the apps</h3>` +
+    `<h3 style="margin:18px 0 8px;font-size:16px">December (live, through Dec 21) — read from production, same source as the apps</h3>` +
     `<div class="rep-apps">` +
-      `<div class="rep-kpi"><div class="l">Agents with a live target</div><div class="v">${TGT_NOV.length}</div><div class="d" style="color:var(--muted-foreground)">9 fewer than October — the missing names show "—" in the Nov columns above</div></div>` +
-      `<div class="rep-kpi"><div class="l">Current leader</div><div class="v">${fmtPct(novRows[0][4])}</div><div class="d" style="color:var(--muted-foreground)">${novRows[0][1]} — took a target after October's no-target gap and leads at once</div></div>` +
-      `<div class="rep-kpi"><div class="l">Unlocked already</div><div class="v">${TGT_NOV.filter((r) => r[4] >= 70).length}</div><div class="d" style="color:var(--muted-foreground)">of ${TGT_NOV.length} — crossed before the month-end push this time</div></div>` +
+      `<div class="rep-kpi"><div class="l">Agents with a live target</div><div class="v">${TGT_NOV.length}</div><div class="d" style="color:var(--muted-foreground)">6 more than November (39 vs 33) — the December plan added new agents</div></div>` +
+      `<div class="rep-kpi"><div class="l">Current leader</div><div class="v">${fmtPct(novRows[0][4])}</div><div class="d" style="color:var(--muted-foreground)">${novRows[0][1]} — leads December mid-month; November's leader finished at 86.7%</div></div>` +
+      `<div class="rep-kpi"><div class="l">Unlocked already</div><div class="v">${TGT_DEC.filter((r) => r[4] >= 70).length}</div><div class="d" style="color:var(--muted-foreground)">of ${TGT_DEC.length} — crossed by Dec 21 — November finished 30 of 33 (91%)</div></div>` +
       `<div class="rep-kpi"><div class="l">Median pace</div><div class="v">${fmtPct([...novRows].sort((a, b) => a[4] - b[4])[Math.floor(novRows.length / 2)][4])}</div><div class="d" style="color:var(--muted-foreground)">~73% of the month is gone — the gap must close in the final week</div></div>` +
     `</div>`;
 
@@ -2268,7 +2258,7 @@ function renderReportInner() {
     { k: "l2", label: "Likely left the company (no activity > 60 days)", get: () => TGT_OCT.filter((r) => r[2] > 0 && r[4] < 70 && (tgtDays(r[0]) ?? 999) > 60), note: "Their miss is a people gap — handle in the roster cleanup above, not coaching." },
     { k: "s2", label: "Inactive this month (31–60 days)", get: () => TGT_OCT.filter((r) => { const d = tgtDays(r[0]); return r[4] < 70 && d != null && d > 30 && d <= 60; }), note: "Slipping out of the roster — intervene this week." },
     { k: "v", label: "Never opens the commission screen (visibility gap)", get: () => TGT_OCT.filter((r) => r[4] < 70 && tgtClicks(r[0]) === 0 && (tgtDays(r[0]) ?? 999) <= 30), note: "Selling without ever seeing their bar — the feature can't motivate what it can't reach." },
-    { k: "d", label: "Running far below their own October pace", get: () => TGT_NOV.filter((r) => (octPct[r[0]] ?? 0) >= 50 && r[4] < (octPct[r[0]] ?? 0) * 0.5), note: "Mid-month signal, not a verdict: November bars were also raised (roster 42→33), and the final-week push is still pending. If the gap persists into December, it is a real decline — supervisor 1:1." },
+    { k: "d", label: "Running far below their own November pace", get: () => TGT_DEC.filter((r) => (octPct[r[0]] ?? 0) >= 50 && r[4] < (octPct[r[0]] ?? 0) * 0.5), note: "Mid-month signal, not a verdict: the December roster grew to 39 and the final-week push is still pending. If the gap persists into January, it is a real decline — supervisor 1:1." },
     { k: "c", label: "Active but structurally under target", get: () => TGT_NOV.filter((r) => r[4] < 70 && (tgtDays(r[0]) ?? 999) <= 30 && tgtClicks(r[0]) > 0 && !((octPct[r[0]] ?? 0) >= 50 && r[4] < (octPct[r[0]] ?? 0) * 0.5)), note: "Working, opening the card, still short — conversion or route-quality problem, the hardest bucket." },
   ];
   document.getElementById("tgtWhy").innerHTML =
@@ -2308,7 +2298,7 @@ function renderReportInner() {
     ).join("");
 
   document.getElementById("tgtNote").innerHTML =
-    `<b>Data notes:</b> Target/actual/achievement come from the commission engine's own records (commission_payouts), read from the <b>production</b> database — the same source the apps read — October rows are the concluded month, November rows are live through Nov 24, read from the <b>production</b> commission database — the same source the apps read (refreshed every 15 min) — and <b>are not a final verdict</b>. Actual for field agents is the engine's delivered-GMV measure, which can differ slightly from the total_revenue used elsewhere in this report. Agents without a plan row (new joiners mid-month, out-of-plan staff) are invisible here — that is itself the "no target" finding. Tele-Sales (5 agents) and Fulfillment (34 agents, carton-denominated) run separate plans on the same mechanic; their unlock events don't exist yet (card 4 above asks for exactly that — one event), so their unlock days stay plan-derived until the event ships.`;
+    `<b>Data notes:</b> Target/actual/achievement come from the commission engine's own records (commission_payouts), read from the <b>production</b> database — the same source the apps read — October rows are the concluded month, December rows are live through Dec 21, read from the <b>production</b> commission database — the same source the apps read (refreshed every 15 min) — and <b>are not a final verdict</b>. Actual for field agents is the engine's delivered-GMV measure, which can differ slightly from the total_revenue used elsewhere in this report. Agents without a plan row (new joiners mid-month, out-of-plan staff) are invisible here — that is itself the "no target" finding. Tele-Sales (8 agents) and Fulfillment (29 targeted in November) run separate plans on the same mechanic; their unlock events don't exist yet (card 3 above asks for exactly that — one event), so their crossings stay engine-derived until the event ships.`;
 
   // manager enablement — Control Tower enhancements for the people who act on this report
   document.getElementById("mgrEnable").innerHTML =
@@ -2319,7 +2309,7 @@ function renderReportInner() {
       ["Day-15 under-bar list", "Sales leadership", `One screen: every agent under a chosen pace on day 15 (configurable to any day) with the exact gap to 70% — replaces hunting through the auditor, and feeds the checkpoint program.`],
       ["Target-row gap guard", "Sales-ops · plan editors", `${octNone.length} agents had no October target — one sold ${fmtEGP(283380)} untracked. A banner in the plan editor plus a month-open checklist ends the gap for good.`],
       ["Payout verification view", "Finance · CEO office", `One table: who unlocked vs whether the payout landed — one missed payout after a celebration costs the mechanic its credibility with the whole roster.`],
-      ["Carton-target validation + bulk suggest", "Sales-ops · fulfillment lead", `Production fulfillment targets are still flat 70-carton placeholder rows while actuals run in the thousands — validation blocks placeholders, and bulk-fill suggests each agent’s last-3-month average.`],
+      ["Carton-target validation + bulk suggest", "Sales-ops · fulfillment lead", `November ran on real 4,000-carton targets after re-entry — keep the validation + bulk-suggest (from each agent's 3-month average) so placeholder rows never return; December rows are still pending entry.`],
       ["Telesales per-agent target helper", "Plan editors", `Show each telesales agent’s route-based actuals for the last 3 months inside the target dialog, so targets stop mirroring the company total and a per-agent 70% becomes playable.`],
       ["Zero-open adoption tracker", "Supervisors", `A per-manager view of their own agents’ weekly commission-screen opens — closes the ${zA + zS}-agent zero-open gap without anyone asking the PM for lists.`],
     ].map((r) => `<tr><td><b>${r[0]}</b></td><td style="white-space:nowrap;font-size:12px">${r[1]}</td><td style="color:var(--muted-foreground);font-size:12.5px;line-height:1.6">${r[2]}</td></tr>`).join("") +
