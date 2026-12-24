@@ -778,7 +778,7 @@
       <p class="lede" id="repMethod">…</p>
     </div>
 
-    <div class="rep-foot">This page is refreshed on request from live data — press <b>Sync now</b> in the Insights view, then reopen this tab. · build v23 · 21 Dec 2026 · targets live 21 Dec · views series end 22 Nov (Mixpanel refresh pending)</div>
+    <div class="rep-foot">This page is refreshed on request from live data — press <b>Sync now</b> in the Insights view, then reopen this tab. · build v24 · 24 Dec 2026 · all series live through 24 Dec (fulfillment taps end 22 Nov — CashVan unreachable by the sync account)</div>
   </section>
 </main>
 
@@ -1476,7 +1476,7 @@ function renderReportInner() {
     `This report tracks the feature across the three sales channels: <b>Sales (Presell PWA)</b>, <b>Telesales</b> and <b>Fulfillment (CashVan)</b>. ` +
     `Since launch: <b>${everUnlocked} sales agents have unlocked</b>, the card has been opened <b>12,534 times</b> across the three apps, and revenue per continuing agent moved <b>${fmtEGP(beforeAvg)} → ${fmtEGP(afterAvg)}</b> (and October — the card's first full month — was our best revenue month so far).`;
 
-  document.getElementById("repStamp").textContent = `updated ${new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}, targets live through 21 December; engagement series end 22 November`;
+  document.getElementById("repStamp").textContent = `updated ${new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}, targets + engagement live through 24 December (fulfillment taps end 22 November)`;
 
   // ════════ SECTION 1 — daily tracking: four commission surfaces + field revenue ════════
   const dayLabels = [];
